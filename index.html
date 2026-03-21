@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dither splat</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      display: none;
+    }
+
+    #canvas-container canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    #upload-ui {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.4;
+      font-weight: normal;
+    }
+
+    .drop-zones {
+      display: flex;
+      gap: 16px;
+    }
+
+    .drop-zone {
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.drag-over {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .drop-zone.loaded {
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .drop-zone.loaded .preview {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      opacity: 0.5;
+    }
+
+    .drop-zone .label {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .drop-zone .icon {
+      font-size: 24px;
+      opacity: 0.3;
+      position: relative;
+      z-index: 1;
+    }
+
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    #hint {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      opacity: 0.2;
+      text-transform: uppercase;
+    }
+
+    #scene-hint {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      pointer-events: none;
+      transition: opacity 1s;
+      z-index: 20;
+    }
+
+    #scene-hint.visible {
+      opacity: 0.2;
+    }
+  </style>
+</head>
+<body>
+  <div id="upload-ui">
+    <h1>dither splat</h1>
+
+    <div class="drop-zones">
+      <div class="drop-zone" id="zone-rgb">
+        <span class="icon">◻</span>
+        <span class="label">photo</span>
+        <input type="file" id="input-rgb" accept="image/*" />
+        <img class="preview" id="preview-rgb" style="display:none" />
+      </div>
+
+      <div class="drop-zone" id="zone-depth">
+        <span class="icon">◈</span>
+        <span class="label">depth map</span>
+        <input type="file" id="input-depth" accept="image/*" />
+        <img class="preview" id="preview-depth" style="display:none" />
+      </div>
+    </div>
+
+    <p id="hint">drag png files or click to upload</p>
+  </div>
+
+  <div id="canvas-container"></div>
+  <p id="scene-hint">move mouse to explore</p>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

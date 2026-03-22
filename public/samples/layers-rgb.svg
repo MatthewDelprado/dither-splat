@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Night sky -->
+  <rect width="800" height="600" fill="#0b0f1e"/>
+  <!-- Stars -->
+  <circle cx="80"  cy="45"  r="1.5" fill="#fff" opacity="0.8"/>
+  <circle cx="190" cy="90"  r="1"   fill="#fff" opacity="0.5"/>
+  <circle cx="320" cy="25"  r="2"   fill="#fff" opacity="0.9"/>
+  <circle cx="470" cy="65"  r="1.5" fill="#fff" opacity="0.6"/>
+  <circle cx="580" cy="35"  r="1"   fill="#fff" opacity="0.7"/>
+  <circle cx="710" cy="75"  r="2"   fill="#fff" opacity="0.4"/>
+  <circle cx="760" cy="20"  r="1"   fill="#fff" opacity="0.8"/>
+  <circle cx="140" cy="130" r="1"   fill="#fff" opacity="0.4"/>
+  <circle cx="600" cy="110" r="1.5" fill="#fff" opacity="0.5"/>
+  <!-- Moon -->
+  <circle cx="680" cy="90" r="32" fill="#e8d5a3"/>
+  <circle cx="695" cy="82" r="28" fill="#0b0f1e"/>
+  <!-- Far mountains -->
+  <polygon points="0,400 120,230 260,310 400,210 540,280 680,195 800,260 800,600 0,600" fill="#2d1b69"/>
+  <!-- Mid hills -->
+  <polygon points="0,520 80,390 200,430 370,355 520,415 670,365 800,410 800,600 0,600" fill="#1a4d2e"/>
+  <!-- Foreground ground -->
+  <rect x="0" y="535" width="800" height="65" fill="#0d2419"/>
+  <!-- Path through center -->
+  <path d="M 300 600 C 340 575 370 555 400 545 C 430 555 460 575 500 600" fill="#7a8fa0" opacity="0.45"/>
+</svg>

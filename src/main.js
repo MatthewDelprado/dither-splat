@@ -8,6 +8,12 @@ let rgbImg = null
 let depthImg = null
 let scene = null
 
+const SAMPLES = [
+  { label: 'layers',   rgb: '/samples/layers-rgb.svg',   depth: '/samples/layers-depth.svg' },
+  { label: 'spheres',  rgb: '/samples/spheres-rgb.svg',  depth: '/samples/spheres-depth.svg' },
+  { label: 'portrait', rgb: '/samples/portrait-rgb.svg', depth: '/samples/portrait-depth.svg' },
+]
+
 function loadImageFromFile(file) {
   return new Promise((resolve, reject) => {
     const img = new Image()
@@ -15,6 +21,53 @@ function loadImageFromFile(file) {
     img.onerror = reject
     img.src = URL.createObjectURL(file)
   })
+}
+
+function loadImageFromURL(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = reject
+    img.src = url
+  })
+}
+
+function setZoneLoaded(zoneId, previewId, img) {
+  const zone = document.getElementById(zoneId)
+  const preview = document.getElementById(previewId)
+  preview.src = img.src
+  preview.style.display = 'block'
+  zone.classList.add('loaded')
+}
+
+async function loadSample(rgbUrl, depthUrl) {
+  const [rgb, depth] = await Promise.all([
+    loadImageFromURL(rgbUrl),
+    loadImageFromURL(depthUrl),
+  ])
+  rgbImg = rgb
+  depthImg = depth
+  setZoneLoaded('zone-rgb', 'preview-rgb', rgb)
+  setZoneLoaded('zone-depth', 'preview-depth', depth)
+  tryLaunch()
+}
+
+// Build sample thumbnail row
+const sampleRow = document.getElementById('sample-row')
+for (const sample of SAMPLES) {
+  const thumb = document.createElement('div')
+  thumb.className = 'sample-thumb'
+  thumb.title = sample.label
+  const img = document.createElement('img')
+  img.src = sample.rgb
+  img.alt = sample.label
+  const lbl = document.createElement('span')
+  lbl.className = 'sample-label'
+  lbl.textContent = sample.label
+  thumb.appendChild(img)
+  thumb.appendChild(lbl)
+  thumb.addEventListener('click', () => loadSample(sample.rgb, sample.depth))
+  sampleRow.appendChild(thumb)
 }
 
 function tryLaunch() {

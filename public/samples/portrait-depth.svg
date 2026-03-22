@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <!-- Background = far = black -->
+  <rect width="600" height="800" fill="#050505"/>
+  <!-- Shoulders/body = medium-dark (behind face) -->
+  <ellipse cx="300" cy="740" rx="230" ry="160" fill="#404040"/>
+  <!-- Neck = medium -->
+  <rect x="265" y="490" width="70" height="110" rx="10" fill="#909090"/>
+  <!-- Head = main subject = medium-bright -->
+  <ellipse cx="300" cy="340" rx="155" ry="185" fill="#c0c0c0"/>
+  <!-- Hair = slightly behind face plane -->
+  <ellipse cx="300" cy="190" rx="155" ry="100" fill="#606060"/>
+  <ellipse cx="160" cy="310" rx="40" ry="130" fill="#505050"/>
+  <ellipse cx="440" cy="310" rx="40" ry="130" fill="#505050"/>
+  <!-- Nose tip = closest feature -->
+  <ellipse cx="300" cy="368" rx="20" ry="14" fill="#f0f0f0"/>
+  <!-- Eyes = slightly recessed -->
+  <ellipse cx="250" cy="315" rx="28" ry="18" fill="#a0a0a0"/>
+  <ellipse cx="350" cy="315" rx="28" ry="18" fill="#a0a0a0"/>
+  <!-- Ears = side, medium -->
+  <ellipse cx="148" cy="345" rx="18" ry="25" fill="#b0b0b0"/>
+  <ellipse cx="452" cy="345" rx="18" ry="25" fill="#b0b0b0"/>
+</svg>

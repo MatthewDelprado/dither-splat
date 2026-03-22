@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Background = far = black -->
+  <rect width="800" height="600" fill="#060606"/>
+  <!-- Far large sphere = darkest -->
+  <circle cx="210" cy="270" r="195" fill="#282828"/>
+  <!-- Mid sphere = medium-dark -->
+  <circle cx="560" cy="210" r="145" fill="#686868"/>
+  <!-- Near sphere = medium-light -->
+  <circle cx="400" cy="430" r="115" fill="#b8b8b8"/>
+  <!-- Closest sphere = near-white -->
+  <circle cx="670" cy="470" r="72" fill="#eeeeee"/>
+</svg>

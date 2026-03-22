@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Deep space background -->
+  <rect width="800" height="600" fill="#08080f"/>
+  <!-- Subtle nebula glow -->
+  <radialGradient id="nebula" cx="50%" cy="50%" r="70%">
+    <stop offset="0%" stop-color="#1a0a2e" stop-opacity="0.8"/>
+    <stop offset="100%" stop-color="#08080f" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="600" fill="url(#nebula)"/>
+  <!-- Far large sphere - deep indigo -->
+  <circle cx="210" cy="270" r="195" fill="#3b0764"/>
+  <!-- Mid sphere - ocean blue -->
+  <circle cx="560" cy="210" r="145" fill="#0c2a6b"/>
+  <!-- Near sphere - forest teal -->
+  <circle cx="400" cy="430" r="115" fill="#083d3d"/>
+  <!-- Closest small accent sphere - ember orange -->
+  <circle cx="670" cy="470" r="72" fill="#6b1a06"/>
+  <!-- Tiny highlight dots -->
+  <circle cx="155" cy="200" r="8" fill="#7c3aed" opacity="0.6"/>
+  <circle cx="540" cy="135" r="6" fill="#3b82f6" opacity="0.5"/>
+  <circle cx="365" cy="345" r="5" fill="#0d9488" opacity="0.6"/>
+</svg>

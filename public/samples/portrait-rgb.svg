@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <!-- Dark studio background -->
+  <rect width="600" height="800" fill="#0d0d0d"/>
+  <!-- Subtle vignette -->
+  <radialGradient id="vignette" cx="50%" cy="40%" r="65%">
+    <stop offset="0%" stop-color="#1a1a1a"/>
+    <stop offset="100%" stop-color="#000000"/>
+  </radialGradient>
+  <rect width="600" height="800" fill="url(#vignette)"/>
+  <!-- Shoulders / body -->
+  <ellipse cx="300" cy="740" rx="230" ry="160" fill="#151a2a"/>
+  <!-- Neck -->
+  <rect x="265" y="490" width="70" height="110" rx="10" fill="#b07d55"/>
+  <!-- Head -->
+  <ellipse cx="300" cy="340" rx="155" ry="185" fill="#b07d55"/>
+  <!-- Hair -->
+  <ellipse cx="300" cy="190" rx="155" ry="100" fill="#1a0d05"/>
+  <ellipse cx="160" cy="310" rx="40" ry="130" fill="#1a0d05"/>
+  <ellipse cx="440" cy="310" rx="40" ry="130" fill="#1a0d05"/>
+  <!-- Eyes -->
+  <ellipse cx="250" cy="315" rx="26" ry="16" fill="#0d0d0d"/>
+  <ellipse cx="350" cy="315" rx="26" ry="16" fill="#0d0d0d"/>
+  <circle cx="245" cy="311" r="5" fill="#fff" opacity="0.7"/>
+  <circle cx="345" cy="311" r="5" fill="#fff" opacity="0.7"/>
+  <!-- Nose -->
+  <path d="M 300 330 L 283 378 Q 300 388 317 378 Z" fill="#9a6b3e" opacity="0.5"/>
+  <!-- Mouth -->
+  <path d="M 265 415 Q 300 440 335 415" stroke="#7a4a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Ear accents -->
+  <ellipse cx="148" cy="345" rx="18" ry="25" fill="#9a6b3e"/>
+  <ellipse cx="452" cy="345" rx="18" ry="25" fill="#9a6b3e"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Sky = far = black -->
+  <rect width="800" height="600" fill="#080808"/>
+  <!-- Far mountains = very dark gray -->
+  <polygon points="0,400 120,230 260,310 400,210 540,280 680,195 800,260 800,600 0,600" fill="#303030"/>
+  <!-- Mid hills = medium gray -->
+  <polygon points="0,520 80,390 200,430 370,355 520,415 670,365 800,410 800,600 0,600" fill="#888888"/>
+  <!-- Foreground ground = light gray -->
+  <rect x="0" y="535" width="800" height="65" fill="#cccccc"/>
+  <!-- Path = closest = white -->
+  <path d="M 300 600 C 340 575 370 555 400 545 C 430 555 460 575 500 600" fill="#ffffff"/>
+</svg>

@@ -112,6 +112,69 @@
       text-transform: uppercase;
     }
 
+    #samples {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .samples-divider {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.15;
+    }
+
+    .sample-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .sample-thumb {
+      width: 88px;
+      height: 66px;
+      border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .sample-thumb:hover {
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .sample-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+      display: block;
+    }
+
+    .sample-thumb:hover img {
+      opacity: 0.9;
+    }
+
+    .sample-thumb .sample-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 3px 0;
+      text-align: center;
+      font-size: 7px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fff;
+      opacity: 0.7;
+      background: rgba(0,0,0,0.5);
+      font-family: 'Courier New', monospace;
+    }
+
     #scene-hint {
       position: fixed;
       bottom: 24px;
@@ -153,7 +216,12 @@
       </div>
     </div>
 
-    <p id="hint">drag png files or click to upload</p>
+    <p id="hint">drag or click to upload</p>
+
+    <div id="samples">
+      <p class="samples-divider">— or try a sample —</p>
+      <div class="sample-row" id="sample-row"></div>
+    </div>
   </div>
 
   <div id="canvas-container"></div>
